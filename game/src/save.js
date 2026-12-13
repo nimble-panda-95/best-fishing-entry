@@ -12,7 +12,7 @@ export function freshSave() {
     totalCatches: 0,
     totalEarned: 0,
     day: 1,
-    hour: 9, // clock: 0..11, three hours per phase; 9 = dusk on day one
+    hour: 7, // clock: 0..11, three hours per phase; 7 = dusk on day one
   };
 }
 

@@ -221,29 +221,29 @@ export function drawLogbook(ctx, save) {
     ctx.strokeStyle = seen ? RARITY_COLORS[species.rarity] : 'rgba(140,165,190,0.25)';
     ctx.lineWidth = seen ? 2.2 : 1.2;
     ctx.stroke();
-    drawFish(ctx, species, cx + cellW / 2, cy + 58, 150, {
+    drawFish(ctx, species, cx + cellW / 2, cy + 54, 130, {
       silhouette: !seen, golden: seen && entry.golden > 0 && entry.count === entry.golden,
     });
     ctx.textAlign = 'center';
     if (seen) {
       ctx.fillStyle = '#fdf6e9';
       ctx.font = `800 19px ${FONT}`;
-      ctx.fillText(species.name, cx + cellW / 2, cy + 112);
+      ctx.fillText(species.name, cx + cellW / 2, cy + 106);
       ctx.fillStyle = RARITY_COLORS[species.rarity];
       ctx.font = `700 15px ${FONT}`;
-      ctx.fillText(species.rarity, cx + cellW / 2, cy + 132);
+      ctx.fillText(species.rarity, cx + cellW / 2, cy + 125);
       ctx.fillStyle = 'rgba(220,235,248,0.85)';
       ctx.font = `600 15px ${FONT}`;
       ctx.fillText(`×${entry.count} · best ${entry.bestKg.toFixed(2)} kg${entry.golden ? ` · ★${entry.golden}` : ''}`,
-        cx + cellW / 2, cy + 150);
+        cx + cellW / 2, cy + 144);
     } else {
       ctx.fillStyle = 'rgba(200,216,232,0.55)';
       ctx.font = `800 19px ${FONT}`;
-      ctx.fillText('???', cx + cellW / 2, cy + 112);
+      ctx.fillText('???', cx + cellW / 2, cy + 106);
       ctx.font = `600 15px ${FONT}`;
       const hints = Object.keys(species.spots).join(' · ');
       const times = Object.entries(species.phases).filter(([, v]) => v >= 5).map(([k]) => k).join(' · ');
-      ctx.fillText(`${hints} — ${times}`, cx + cellW / 2, cy + 136);
+      ctx.fillText(`${hints} — ${times}`, cx + cellW / 2, cy + 130);
     }
     ctx.restore();
   });

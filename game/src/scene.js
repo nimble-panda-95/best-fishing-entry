@@ -89,7 +89,7 @@ export function drawSky(ctx, pal, time) {
   const sunX = 940;
   const halo = ctx.createRadialGradient(sunX, pal.sunY, 4, sunX, pal.sunY, 150);
   halo.addColorStop(0, pal.sun);
-  halo.addColorStop(0.25, 'rgba(255,190,110,0.35)');
+  halo.addColorStop(0.25, pal.stars > 0.6 ? 'rgba(180,205,255,0.28)' : 'rgba(255,190,110,0.35)');
   halo.addColorStop(1, 'rgba(255,190,110,0)');
   ctx.fillStyle = halo;
   ctx.fillRect(sunX - 160, pal.sunY - 160, 320, 320);
@@ -258,16 +258,16 @@ function drawWaterfall(ctx, pal, time) {
   fall.addColorStop(1, 'rgba(190,225,250,0.55)');
   ctx.fillStyle = fall;
   ctx.beginPath();
-  ctx.moveTo(1146, 282);
-  ctx.lineTo(1196, 282);
-  ctx.lineTo(1206, 636);
-  ctx.lineTo(1136, 636);
+  ctx.moveTo(1158, 282);
+  ctx.lineTo(1194, 282);
+  ctx.lineTo(1200, 636);
+  ctx.lineTo(1152, 636);
   ctx.closePath();
   ctx.fill();
   ctx.strokeStyle = 'rgba(255,255,255,0.5)';
   ctx.lineWidth = 2;
   for (let i = 0; i < 7; i++) {
-    const x = 1152 + i * 7;
+    const x = 1162 + i * 5;
     const off = (time * 260 + i * 47) % 90;
     ctx.beginPath();
     ctx.moveTo(x, 300 + off);
@@ -279,7 +279,7 @@ function drawWaterfall(ctx, pal, time) {
     const x = 1110 + hash(i * 23 + 1) * 160;
     const y = 632 + hash(i * 23 + 2) * 34;
     const r = 8 + hash(i * 23 + 3) * 16 + Math.sin(time * 3 + i) * 2.5;
-    ctx.fillStyle = 'rgba(240,250,255,0.35)';
+    ctx.fillStyle = 'rgba(240,250,255,0.55)';
     ctx.beginPath();
     ctx.ellipse(x, y, r, r * 0.32, 0, 0, Math.PI * 2);
     ctx.fill();

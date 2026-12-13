@@ -346,7 +346,7 @@ function drawLake() {
       ctx.restore();
     }
   } else if (game.phase === 'fight' && game.fight) {
-    drawLine(ctx, tip, { x: game.fishX + 30, y: game.fishY - 6 },
+    drawLine(ctx, tip, { x: game.fishX - 42, y: game.fishY - 4 },
       game.fight.tension / stats().tensionCap, game.time);
   } else if (game.phase === 'idle' || game.phase === 'charging') {
     // Line hangs from the tip with the bobber at rest.
@@ -402,7 +402,7 @@ function drawHud() {
   ctx.font = `700 18px ${FONT}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const clock = `${phase().name} · Day ${save.day} · 🐟 ${game.dayStats.catches} today`;
+  const clock = `${phase().name} · Day ${save.day} · ${game.dayStats.catches} caught today`;
   ctx.fillText(clock, VIEW_W - 311, 37);
   ctx.restore();
 
